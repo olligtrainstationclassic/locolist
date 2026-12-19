@@ -263,17 +263,17 @@
             type="button"
             class="scroll-btn"
             onclick="scrollTable('top')"
-            title="Zum Anfang"
+            title="Jump to top"
           >
-            ⬆ Anfang
+            ⬆ Top
           </button>
           <button
             type="button"
             class="scroll-btn"
             onclick="scrollTable('bottom')"
-            title="Zum Ende"
+            title="Jump to bottom"
           >
-            ⬇ Ende
+            ⬇ Bottom
           </button>
         </div>
         <span class="topbar-date"> Last update 2026-12-20</span>
@@ -377,7 +377,7 @@
         if (direction === "top") {
           container.scrollTo({
             top: 0,
-            behavior: "instant", // Bei 13.000+ Zeilen deutlich schneller & flüssiger als 'smooth'
+            behavior: "instant",
           });
         } else if (direction === "bottom") {
           container.scrollTo({
