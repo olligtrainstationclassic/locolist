@@ -1,446 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      property="og:title"
-      content="TrainStation Classic Add Friends Network"
-    />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:description"
-      content="Find friends for TrainStation Classic."
-    />
-    <meta
-      property="og:image"
-      content="https://olligtrainstationclassic.github.io/preview-add-friends.png"
-    />
-    <meta
-      property="og:url"
-      content="https://olligtrainstationclassic.github.io/"
-    />
+<head>
+    <meta charset="UTF-8">
+    <meta property="og:title" content="TrainStation List of All Locomotives">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="List of All Locomotives in the TrainStation Classic Game">
+    <meta property="og:image" content="https://olligtrainstationclassic.github.io/locolist/preview-locolist.png">
+    <meta property="og:url" content="https://olligtrainstationclassic.github.io/locolist">
+    
+    <title>TrainStation List of All Locomotives</title>
 
-    <title>Trainstation Add Friends Network</title>
+<link rel="icon" type="image/png" href="/locolist/locolist-favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/locolist/locolist-favicon.svg" />
+<link rel="shortcut icon" href="/locolist/locolist-favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/locolist/locolist-apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="TrainStation Classic Loco-List" />
+<link rel="manifest" href="/locolist/locolist-site.webmanifest" />
 
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta
-      name="apple-mobile-web-app-title"
-      content="TrainStation Classic Network"
-    />
-    <link rel="manifest" href="/site.webmanifest" />
-
-    <!-- Das hier macht die Browser-Leiste dunkel -->
-    <meta name="theme-color" content="#0a0c10" />
-    <meta name="msapplication-TileColor" content="#0a0c10" />
-
+<!-- Das hier macht die Browser-Leiste dunkel -->        
+<meta name="theme-color" content="#0a0c10">
+<meta name="msapplication-TileColor" content="#0a0c10"> 
+    
     <!-- Tabulator & Google Fonts -->
-    <link
-      href="https://unpkg.com/tabulator-tables@5.5.0/dist/css/tabulator_midnight.min.css"
-      rel="stylesheet"
-    />
+    <link href="https://unpkg.com/tabulator-tables@5.5.0/dist/css/tabulator_midnight.min.css" rel="stylesheet">
     <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
     <script src="https://unpkg.com/tabulator-tables@5.5.0/dist/js/tabulator.min.js"></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@700&family=Orbitron:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Chakra+Petch:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
-              :root {
-                  --primary: #00d1ff;
-                  --bg-dark: #0a0c10;
-                  --panel-bg: #161b22;
-                  --border-glow: #00d1ff;
-                  --muted: #8aa0b2;
-                  --text: #d8e1ea;
-                  --border: #30363d;
-              }
+         :root {
+            --primary: #00d1ff;
+            --bg-dark: #0a0c10;
+            --panel-bg: #161b22;
+            --border-glow: #00d1ff;
+            --muted: #8aa0b2;
+            --text: #d8e1ea;
+            --border: #30363d;
+        }
 
-              [v-cloak] { display: none; }
+        [v-cloak] { display: none; }
 
-              body {
-                  background-color: var(--bg-dark);
-                  color: var(--text);
-                  font-family: 'Chakra Petch', Arial, sans-serif;
-                  margin: 0rem 2rem 0rem 2rem;
-                  overflow-x: hidden;
-                          display: flex;
-              flex-direction: column;
-              align-items: center;
-              }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            font-family: 'Roboto Mono', Arial, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
 
-                     .container {
-              width: 100%;
-              max-width: 1000px;
-              background:
-                linear-gradient(rgba(10, 12, 16, 0.6), rgba(10, 12, 16, 0.6)),
-                radial-gradient(circle at center, #1c2128 0%, #0a0c10 100%);
-              border: 1px solid var(--border);
-              border-radius: 6px;
-              overflow: hidden;
-              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-              margin: 20px 20px;
-            }
+        /* Header */
+        .header-container {
+            background: linear-gradient(rgba(10, 12, 16, 0.6), rgba(10, 12, 16, 0.6)), 
+                        radial-gradient(circle at center, #1c2128 0%, #0a0c10 100%);
+            border-bottom: 1px solid var(--primary);
+            box-shadow: var(--border-glow);
+            text-align: center;
+            padding: 20px 0;
+        }
 
-            .header-container {
-              border-bottom: 2px solid var(--border);
-              margin-top: 5px;
-              margin-bottom: 15px;
-              box-shadow: var(--border-glow);
-              text-align: center;
-              padding: 5px 0;
-            }
+        .header-img { max-height: 70px;
+        filter: drop-shadow(0 0 15px var(--primary));
+     }
 
-            .header-text {
-              font-family: "Orbitron", sans-serif;
-              font-size: 24px;
-              color: var(--primary);
-              text-shadow: 0 0 10px var(--primary);
-            }
+        .topbar {
+            background: var(--panel-bg);
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        input#search {
+            width: 100%;
+            max-width: 500px;
+            background: #0d1117;
+            color: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 10px 20px;
+            margin-right: 20px;
+            outline: none;
+            font-family: 'Roboto Mono', monospace;
+        }
 
-            .topbar {
-              background: var(--panel-bg);
-              padding: 15px 12px;
-              border-bottom: 1px solid var(--border);
-              display: flex;
-              flex-direction: column;
-              justify-content: center;
-              align-items: center;
-              gap: 10px;
-            }
+        input#search:focus {
+            border-color: var(--primary);
+            box-shadow: var(--border-glow);
+        }  
+        
+                /* TABULATOR CORE FIXES */
+        #table {
+            background-color: var(--bg-dark);
+            height: calc(100vh - 250px);
+        }
 
-                     .topbar-date {
-              color: var(--muted);
-              font-size: 10px;
-              margin-left: auto;
-              margin-right: 18px;
-            }
+        .tabulator { 
+            
+            background-color: var(--bg-dark) !important;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+        }
 
-              .explanation-text {
-                  color: var(--primary);
-                  font-family: 'Orbitron', sans-serif;
-                  font-size: 14px;
-                  text-transform: uppercase;
-                  letter-spacing: 1px;
-                  margin: 0;
-                  display: flex;
-                  align-items: center;
-                  gap: 10px;
+        .tabulator-header {
+            background-color: #0d1117 !important;
+            color: var(--primary) !important;
+            font-family: 'Chakra Petch', sans-serif;
+            letter-spacing: .1em;
+            font-size: 15px;
+            border-bottom: 1px solid var(--primary) !important;
+            padding: 4px 0px;
+        }
 
-              }
+        .tabulator-col {
+            background-color: #0d1117 !important;
+            border-right: 1px solid var(--border) !important;
+        }
 
-              .messenger-inline-btn {
-                  background: transparent;
-                  color: #fff !important;
-                  border: 1px solid var(--primary);
-                  padding: 5px 15px;
-                  border-radius: 4px;
-                  transition: all 0.3s;
-                  box-shadow: var(--border-glow);
-                  text-decoration: none;
-                  font-size: 12px;
-                  margin-left: 10px;
-              }
+        /* Zentrierung der Header-Titel */
+        .header-center .tabulator-col-content {
+            text-align: center !important;
+        }
 
-                  .messenger-inline-btn:hover {
-                  background: var(--primary);
-                  color: #000 !important;
-              }
+        .tabulator-row { 
+            background-color: #161b22 !important; 
+            color: #c9d1d9 !important; 
+            border-bottom: 1px solid var(--border) !important; }
+        .tabulator-row-even { 
+            background-color: #0d1117 !important; }
+        
+        .tabulator-row:hover {
+        border-bottom: 1px solid var(--primary) !important;
+            outline: 1px solid var(--primary);
+        }
 
-               .search-info-wrapper {
-        display: flex;
-        flex-wrap: wrap; /* Bricht auf kleinen Bildschirmen sauber um */
-        justify-content: center;
-        align-items: center;
-        gap: 15px; /* Abstand zwischen Search, Buttons und Text */
-      }
+        .tabulator-cell { 
+            padding: 12px 8px !important; 
+            border-right: 1px solid var(--border) !important;
+        }
 
-                     .scroll-btn-group {
-              display: flex;
-              gap: 10px;
-            }
-
-                     .scroll-btn {
-              padding: 5px 15px;
-              border: 1px solid var(--primary);
-              background: var(--panel-bg);
-              border-radius: 4px;
-              cursor: pointer;
-              font-size: 14px;
-              font-family: "JetBrains Mono", sans-serif;
-              color: var(--text);
-              transition: background 0.2s;
-            }
-
-                     .scroll-btn:hover {
-              background: var(--primary);
-            }
-
-            input#search {
-              flex-grow: 1;
-              background: #0d1117;
-              color: var(--primary);
-              border: 1px solid var(--border);
-              border-radius: 20px;
-              padding: 10px 20px;
-              outline: none;
-              transition: border 0.3s;
-            }
-
-                  input#search:focus {
-                  border-color: var(--primary);
-                  box-shadow: var(--border-glow);
-              }
-
-              /* TABULATOR CORE FIXES */
-              #table {
-                  background-color: var(--bg-dark); !important
-                  height: calc(100vh - 250px);
-              }
-
-              .tabulator {
-                  background-color: var(--bg-dark) !important;
-              }
-
-              /* Nur den Header Text Cyan machen */
-              .tabulator-header {
-                  background-color: #0d1117 !important;
-                  border-bottom: 1px solid var(--primary) !important;
-                  letter-spacing: .1em;
-                  padding: 4px 0px;
-              }
-
-              .tabulator-header .tabulator-col {
-                  background-color: #0d1117 !important;
-                  color: var(--primary) !important;
-                  font-family: 'Orbitron', sans-serif;
-              }
-
-              .tabulator-header .tabulator-col-title {
-                  color: var(--primary) !important;
-              }
-
-              /* Zebra Look Fix - Farben für die Zeilen */
-              .tabulator-row {
-                  border-bottom: 1px solid var(--border) !important;
-                  background-color: #161b22 !important; /* Odd rows */
-                  color: var(--text) !important;
-                  transition: background 0.2s;
-              }
-
-              .tabulator-row.tabulator-row-even {
-                  background-color: #0d1117 !important; /* Even rows */
-              }
-
-              .tabulator-row:hover {
-              border-bottom: 1px solid var(--primary) !important;
-                  outline: 1px solid var(--primary);
-              }
-
-              .tabulator-cell {
-                  padding: 12px 8px !important;
-                  border-right: 1px solid var(--border) !important;
-              }
-
-                      /* BREITE SCROLLBAR */
-              .tabulator-tableholder::-webkit-scrollbar { width: 18px; height: 18px; }
-              .tabulator-tableholder::-webkit-scrollbar-track { background: #0a0c10; }
-              .tabulator-tableholder::-webkit-scrollbar-thumb {
-                  background: var(--border);
-                  border-radius: 10px;
-                  border: 3px solid #0a0c10;
-              }
-              .tabulator-tableholder::-webkit-scrollbar-thumb:hover { background: var(--primary); }
-
-              /* Facebook Links */
-              a {
-                  color: var(--primary);
-                  text-decoration: none;
-                  font-weight: 500;
-                  letter-spacing: 0.5px;
-              }
-
-                  a:hover {
-                  text-decoration: underline;
-                  text-shadow: 0 0 8px var(--primary);
-              }
-
-              /* Portal Name Column */
-              .portalCol {
-                  font-family: 'Roboto Mono', monospace !important;
-                  color: #ffffff !important;
-                  font-size: 15px;
-              }
-
-                      .portalCol:active {
-                  color: var(--primary) !important;
-              }
-
-
-              @media (max-width: 900px) {
-                  .search-info-wrapper { flex-direction: column; }
-              }
-                       .body {
-                margin: -1rem 2rem 0rem 2rem;
+        /* BREITE SCROLLBAR */
+        .tabulator-tableholder::-webkit-scrollbar { width: 18px; height: 18px; }
+        .tabulator-tableholder::-webkit-scrollbar-track { background: #0a0c10; }
+        .tabulator-tableholder::-webkit-scrollbar-thumb { 
+            background: var(--border); 
+            border-radius: 10px; 
+            border: 3px solid #0a0c10;
+        }
+        .tabulator-tableholder::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+        
+        @media (max-width: 900px) {
+            .search-info-wrapper { flex-direction: column; }
+            .header-img { max-height: 80px; }
+        }
+        
     </style>
-  </head>
+</head>
+<body>
 
-  <body>
-    <div class="header-container">
-      <h1 class="header-text">TrainStation Classic - Add Friends Network</h1>
-    </div>
-    <div class="container">
-      <div class="topbar">
-        <p class="explanation-text">
-          Join the Network
-          <a
-            href="https://m.me/oliver.garbrecht"
-            target="_blank"
-            class="messenger-inline-btn"
-            >📬 MESSAGE ME</a
-          >
-        </p>
-
-        <div class="search-info-wrapper">
-          <input id="search" placeholder="Filter Players or Portal Names..." />
-          <div class="scroll-btn-group">
-            <button
-              type="button"
-              class="scroll-btn"
-              onclick="scrollTable('top')"
-              title="Zum Anfang"
-            >
-              ⬆ Anfang
-            </button>
-            <button
-              type="button"
-              class="scroll-btn"
-              onclick="scrollTable('bottom')"
-              title="Zum Ende"
-            >
-              ⬇ Ende
-            </button>
-          </div>
-          <span class="topbar-date">⚡ One-Click-Copy "Pixel Portal Name"</span>
-        </div>
-      </div>
+<div class="header-container">
+    
+        <img src="header-locolist.png" class="header-img" alt="Logo">
+        
     </div>
 
-    <div id="table"></div>
+<div class="topbar">
+    <input id="search" placeholder="Search Name, Era, Rarity ...">
+<span style="color:var(--muted); font-size: 10px;"> Last update 2026-12-18</span>
+</div>
 
-    <script>
-      // FUNKTIONEN BLEIBEN UNVERÄNDERT WIE GEWÜNSCHT
-      const sheetURL = "https://docs.google.com/spreadsheets/d/1cZNXQHDezV_W0maz0ufxbL1nVJfchSKNjlgDucwbtig/export?format=xlsx";
-      let table;
+<div id="table-container">
+    <div id="loco-table"></div>
+</div>
 
-      function loadData() {
-          fetch(sheetURL)
-          .then(res => res.arrayBuffer())
-          .then(data => {
-              const workbook = XLSX.read(data, {cellLinks: true});
-              const sheet = workbook.Sheets[workbook.SheetNames[0]];
-              const rows = XLSX.utils.sheet_to_json(sheet, {header: 1, defval: ""});
-              const headers = rows[0];
-              const jsonData = [];
+<script>
+const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRlFUj4Krq7L1BBmvS_-EGxgrAdy9HuHA-EIGrkByiyt-13rwnXb02LGSMbYh_CCmUZ_qpZYR-3kXdA/pub?output=xlsx";
+3
+function loadData() {
+    fetch(sheetURL)
+    .then(res => res.arrayBuffer())
+    .then(data => {
+        const workbook = XLSX.read(data, {type: 'array'});
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rawRows = XLSX.utils.sheet_to_json(sheet, {header: 1});
 
-              for (let r = 1; r < rows.length; r++) {
-                  let rowObj = {};
-                  headers.forEach((header, c) => {
-                      rowObj[header] = rows[r][c];
-                      if (c === 1) {
-                          const cellAddr = XLSX.utils.encode_cell({r: r, c: c});
-                          const cell = sheet[cellAddr];
-                          rowObj["fb_link"] = (cell && cell.l && cell.l.Target) ? cell.l.Target : "";
-                      }
-                  });
-                  jsonData.push(rowObj);
-              }
+        const headerNames = rawRows[1];
+        const dataRows = rawRows.slice(2);
 
-              const columns = [
-                  { title: headers[0], field: headers[0], cssClass: "statusCol", hozAlign: "center", width: 80 },
-                  {
-                      title: headers[1],
-                      field: headers[1],
-                      formatter: function(cell) {
-                          const name = cell.getValue();
-                          const link = cell.getData().fb_link;
-                          if (!name) return "";
-                          const url = link ? link : "https://www.facebook.com" + encodeURIComponent(name);
-                          return `<a href="${url}" target="_blank">${name}</a>`;
-                      }
-                  },
-                  {
-                      title: headers[2],
-                      field: headers[2],
-                      cssClass: "portalCol",
-                      cellClick: (e, cell) => {
-                          navigator.clipboard.writeText(cell.getValue());
-                          cell.getElement().style.color = "#00d1ff";
-                          setTimeout(() => cell.getElement().style.color = "#fff", 500);
-                      }
-                  }
-              ];
+        const formattedData = dataRows.map(row => {
+            let obj = {};
+            headerNames.forEach((h, i) => { obj[h] = row[i] || ""; });
+            return obj;
+        });
 
-              headers.slice(3).forEach(col => columns.push({
-                  title: col,
-                  field: col,
-                  sorter: function(a, b) {
-                      function parseDate(val) {
-                          if (!val) return 0;
-                          val = val.replace("< ", "");
-                          return new Date(val).getTime();
-                      }
-                      return parseDate(a) - parseDate(b);
-                  }
-              }));
+        const columns = headerNames.map(name => {
+            let config = { 
+                title: name, 
+                field: name, 
+                headerSort: true,
+                resizable: false,
+                vertAlign: "middle"
+            };
 
-              if (!table) {
-                  table = new Tabulator("#table", {
-                      data: jsonData,
-                      columns: columns,
-                      layout: "fitColumns",
-                      height: "calc(90vh - 155px)",
-                      responsiveLayout: "collapse"
-                  });
-              } else {
-                  table.replaceData(jsonData);
-              }
-          });
-      }
-
-      document.getElementById("search").addEventListener("keyup", function() {
-          let value = this.value.toLowerCase();
-          table.setFilter(data =>
-              Object.values(data).some(v => String(v).toLowerCase().includes(value))
-          );
-      });
-
-                function scrollTable(direction) {
-              // ID deines Scroll-Containers hier eintragen
-              const container = document
-                .getElementById("loco-table")
-                .querySelector(".tabulator-tableholder");
-
-              if (!container) return;
-
-              if (direction === "top") {
-                container.scrollTo({
-                  top: 0,
-                  behavior: "instant", // Bei 13.000+ Zeilen deutlich schneller & flüssiger als 'smooth'
-                });
-              } else if (direction === "bottom") {
-                container.scrollTo({
-                  top: container.scrollHeight,
-                  behavior: "instant",
-                });
-              }
+            const n = name.toLowerCase();
+            
+            if (n.includes("id")) { 
+                config.width = 75; 
+                config.sorter = "number";
+                config.hozAlign = "center";
+                config.headerHozAlign = "center"; // Header Titel zentriert
+                config.cssClass = "header-center";
+            }
+            else if (n.includes("era")) { config.width = 110; }
+            else if (n.includes("rarity")) { config.width = 100; }
+            
+            else if (n.includes("power")) { 
+                config.width = 90; 
+                config.hozAlign = "center";
+                config.headerHozAlign = "center"; // Header Titel zentriert
+                config.cssClass = "header-center";
+            }
+            else if (n.includes("museum")) { 
+                config.width = 140; // Erhöht für "In Museum?"
+                config.hozAlign = "center";
+                config.headerHozAlign = "center"; // Header Titel zentriert
+                config.cssClass = "header-center";
+            }
+            else { 
+                config.widthGrow = 1;
+                config.minWidth = 250; 
             }
 
-            loadData();
-    </script>
-  </body>
+            return config;
+        });
+
+        const table = new Tabulator("#loco-table", {
+            data: formattedData,
+            layout: "fitColumns",
+            columns: columns,
+            height: "calc(90vh - 155px)",
+            responsiveLayout: "collapse",
+            initialSort: [{column: headerNames[0], dir: "asc"}],
+        });
+
+        document.getElementById("search").addEventListener("keyup", function() {
+            let val = this.value.toLowerCase();
+            table.setFilter(data => Object.values(data).some(v => String(v).toLowerCase().includes(val)));
+        });
+    });
+}
+
+loadData();
+</script>
+</body>
 </html>
+
